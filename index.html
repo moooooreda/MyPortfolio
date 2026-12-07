@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="white">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Mohamed Reda — Independent Graphic Designer crafting visual communication, social media campaigns, thumbnail design, and reels."
-  />
+  <meta name="description"
+    content="Mohamed Reda — Independent Graphic Designer crafting visual communication, social media campaigns, thumbnail design, and reels." />
   <meta name="theme-color" content="#ffffff" />
   <title>Mohamed Reda — Graphic Designer</title>
 
@@ -17,166 +16,95 @@
         if (saved === 'white' || saved === 'dark' || saved === 'black') {
           document.documentElement.setAttribute('data-theme', saved);
         }
-      } catch (_) {}
+      } catch (_) { }
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/hero-mobile-refinement.css" />
+  <link rel="stylesheet" href="css/portfolio-layout-fix.css" />
+  <link rel="stylesheet" href="css/project-gallery.css" />
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- =========================================================================
-       HEADER — MINIMAL 4-COLUMN EDITORIAL BAR + 3-THEME SELECTOR
+       HEADER — COMPACT EDITORIAL NAVIGATION + 3-THEME SELECTOR
        ========================================================================= -->
   <header class="site-header" id="top">
     <div class="container header-grid">
-      <div class="header-col header-col--brand">
-        <a class="brand-link" href="#hero" aria-label="Mohamed Reda — Home">
-          <span class="brand-name">Mohamed Reda</span>
-          <span class="brand-role">Graphic Designer</span>
-        </a>
-      </div>
+      <a class="brand-link" href="#hero" aria-label="Mohamed Reda — Home">
+        <span class="brand-name">Mohamed Reda</span>
+      </a>
 
-      <div class="header-col header-col--social" aria-label="Social profiles">
-        <a href="https://www.instagram.com/moooooreda" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
-        <a href="https://www.linkedin.com/in/mohamed-reda-8818ba381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/moooooreda" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
+      <nav class="header-quick-nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-      <div class="header-col header-col--contact" aria-label="Direct contact">
-        <a href="mailto:contact.mo.reda@gmail.com">contact.mo.reda@gmail.com</a>
-        <a href="https://wa.me/201104618192" target="_blank" rel="noopener noreferrer">01104618192</a>
-      </div>
+      <div class="theme-switcher" role="group" aria-label="Color theme">
 
-      <div class="header-col header-col--nav">
-        <nav class="header-quick-nav" aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#thumbnails">Thumbnails</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
+        <button type="button" class="theme-btn" data-theme-option="white" aria-label="Light theme" title="Light">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42
+            M17.65 17.65l1.42 1.42 M2 12h2 M20 12h2
+            M4.93 19.07l1.42-1.42 M17.65 6.35l1.42-1.42" />
+          </svg>
+        </button>
 
-        <div class="header-controls">
-          <div class="theme-switcher" role="group" aria-label="Color theme">
-            <button type="button" class="theme-btn is-active" data-theme-option="white" aria-pressed="true">White</button>
-            <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Dark</button>
-            <button type="button" class="theme-btn" data-theme-option="black" aria-pressed="false">Black</button>
-          </div>
+        <button type="button" class="theme-btn" data-theme-option="dark" aria-label="Dark theme" title="Dark">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5
+            8.5 8.5 0 1 0 20.5 14.5Z" />
+          </svg>
+        </button>
 
-          <button
-            type="button"
-            class="menu-trigger"
-            id="menuToggle"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="navOverlay"
-          >
-            <span>Menu</span>
-          </button>
-        </div>
+        <button type="button" class="theme-btn" data-theme-option="black" aria-label="Black theme" title="Black">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="currentColor" />
+          </svg>
+        </button>
+
       </div>
     </div>
   </header>
 
   <!-- =========================================================================
-       FULLSCREEN NAVIGATION OVERLAY
-       ========================================================================= -->
-  <div class="nav-overlay" id="navOverlay" hidden aria-hidden="true">
-    <div class="container nav-overlay__inner">
-      <div class="nav-overlay__top">
-        <a class="brand-link brand-link--inverse" href="#hero" data-overlay-link>
-          <span class="brand-name">Mohamed Reda</span>
-          <span class="brand-role">Graphic Designer</span>
-        </a>
-
-        <button
-          type="button"
-          class="menu-trigger menu-trigger--inverse"
-          id="menuClose"
-          aria-label="Close navigation menu"
-        >
-          <span>Close</span>
-        </button>
-      </div>
-
-      <nav class="nav-overlay__nav" aria-label="Fullscreen navigation">
-        <ul class="nav-overlay__list">
-          <li><a class="nav-overlay__link" href="#work" data-overlay-link>Selected Work</a></li>
-          <li><a class="nav-overlay__link" href="#thumbnails" data-overlay-link>Thumbnail Design</a></li>
-          <li><a class="nav-overlay__link" href="#reels" data-overlay-link>Reels &amp; Video</a></li>
-          <li><a class="nav-overlay__link" href="#about" data-overlay-link>About</a></li>
-          <li><a class="nav-overlay__link" href="#experience" data-overlay-link>Experience</a></li>
-          <li><a class="nav-overlay__link" href="#contact" data-overlay-link>Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-overlay__footer">
-        <div class="nav-overlay__meta">
-          <a href="mailto:contact.mo.reda@gmail.com">contact.mo.reda@gmail.com</a>
-          <a href="https://wa.me/201104618192" target="_blank" rel="noopener noreferrer">WhatsApp · 01104618192</a>
-        </div>
-
-        <div class="theme-switcher theme-switcher--overlay" role="group" aria-label="Color theme">
-          <button type="button" class="theme-btn is-active" data-theme-option="white" aria-pressed="true">White</button>
-          <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Dark</button>
-          <button type="button" class="theme-btn" data-theme-option="black" aria-pressed="false">Black</button>
-        </div>
-
-        <div class="nav-overlay__social">
-          <a href="https://www.instagram.com/moooooreda" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
-          <a href="https://www.linkedin.com/in/mohamed-reda-8818ba381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/moooooreda" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://pin.it/4LmBrqXV8" target="_blank" rel="noopener noreferrer">Pinterest</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================================
        MAIN PORTFOLIO VIEW
        ========================================================================= -->
   <main id="main-content">
-    <!-- 01. HERO — EDITORIAL INTRO + RECTANGULAR PORTRAIT -->
+    <!-- 01. HERO — OVERSIZED EDITORIAL INTRO -->
     <section class="hero-section" id="hero" aria-label="Introduction">
       <div class="container hero-layout">
-        <div class="hero-portrait-wrap hero-reveal">
-          <div class="hero-portrait-frame">
-            <img
-              class="hero-portrait-img"
-              src="assets/hero-portrait.jpg"
-              alt="Portrait of Mohamed Reda, Graphic Designer"
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-        </div>
-
         <div class="hero-content">
-          <p class="hero-eyebrow hero-reveal" style="--delay: 60ms">
-            Mohamed Reda · 2023 — Present
-          </p>
           <h1 class="hero-title hero-reveal" style="--delay: 120ms">
-            Graphic Designer
+            <span class="hero-title__graphic">Graphic</span>
+            <span class="hero-title__designer">Designer</span>
           </h1>
-          <p class="hero-lead hero-reveal" style="--delay: 180ms">
-            Crafting clear visual communication, social media campaigns, and digital storytelling
-            with over three years of practical design experience.
+          <p class="hero-signature hero-reveal" style="--delay: 180ms">
+
           </p>
           <div class="hero-actions hero-reveal" style="--delay: 240ms">
             <a class="editorial-btn editorial-btn--hero" href="#work">Selected Work</a>
             <a class="editorial-link editorial-link--hero" href="#contact">Get in Touch</a>
           </div>
         </div>
+        <figure class="hero-portrait-col hero-reveal" aria-label="Mohamed Reda portrait">
+          <div class="hero-portrait-frame">
+            <img class="hero-portrait-img" src="assets/hero-portrait.jpg" alt="Mohamed Reda, Graphic Designer"
+              decoding="async" fetchpriority="high" />
+          </div>
+        </figure>
       </div>
     </section>
 
@@ -189,10 +117,10 @@
           </div>
 
           <div class="work-header__controls">
-            <p class="work-meta">Selected Work · 2023 — Present</p>
+            <p class="work-meta">Selected Work</p>
             <div class="filter-bar" role="group" aria-label="Filter projects by category">
               <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
-                All <span>(13)</span>
+                All <span>(14)</span>
               </button>
               <button type="button" class="filter-btn" data-filter="social" aria-pressed="false">
                 Social Media Design <span>(8)</span>
@@ -201,7 +129,7 @@
                 Thumbnail Design <span>(2)</span>
               </button>
               <button type="button" class="filter-btn" data-filter="reels" aria-pressed="false">
-                Reels &amp; Video <span>(3)</span>
+                Reels &amp; Video <span>(4)</span>
               </button>
             </div>
           </div>
@@ -211,22 +139,30 @@
         <div class="work-group work-group--social" id="social-design" data-work-group="social">
           <div class="work-group__header reveal">
             <div>
-              <p class="work-group__eyebrow">01 / Social Media Design</p>
-              <h3 class="work-group__title">Campaigns &amp; Visual Systems</h3>
+              <p class="work-group__eyebrow">01 / SOCIAL</p>
+              <h3 class="work-group__title">Social Campaigns</h3>
             </div>
-            <span class="work-group__count">01 — 08 · 3:4 Portrait</span>
           </div>
 
           <div class="projects-grid projects-grid--social">
             <!-- 01. ESKAVA (5 IMAGES — AUTO SLIDESHOW) -->
             <article class="project-item reveal" data-category="social" data-project-id="eskava">
-              <a class="project-media-link" href="#project/eskava" aria-label="Open case study: Eskava — Social Media Campaign">
+              <div class="project-media-link" role="group" aria-label="Open case study: Eskava — Social Media Campaign">
                 <div class="project-media" data-slideshow data-interval="3500">
-                  <img class="project-slide is-active" src="assets/Designs/Eskava/eskava-01.jpg" alt="Eskava campaign slide 1" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Eskava/eskava-02.jpg" alt="Eskava campaign slide 2" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Eskava/eskava-03.jpg" alt="Eskava campaign slide 3" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Eskava/eskava-04.jpg" alt="Eskava campaign slide 4" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Eskava/eskava-05.jpg" alt="Eskava campaign slide 5" loading="lazy" decoding="async" />
+                  <img class="project-slide is-active" src="assets/Designs/Eskava/eskava-01.jpg"
+                    alt="Eskava campaign slide 1" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Eskava/eskava-02.jpg" alt="Eskava campaign slide 2"
+                    loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Eskava/eskava-03.jpg" alt="Eskava campaign slide 3"
+                    loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Eskava/eskava-04.jpg" alt="Eskava campaign slide 4"
+                    loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Eskava/eskava-05.jpg" alt="Eskava campaign slide 5"
+                    loading="lazy" decoding="async" />
+                  <button type="button" class="slideshow-arrow slideshow-arrow--prev" data-slide-prev
+                    aria-label="Previous image">‹</button>
+                  <button type="button" class="slideshow-arrow slideshow-arrow--next" data-slide-next
+                    aria-label="Next image">›</button>
                   <div class="slideshow-indicator" aria-hidden="true">
                     <div class="slideshow-bars">
                       <span class="slideshow-bar is-active"></span>
@@ -238,26 +174,35 @@
                     <span class="slideshow-count" data-slideshow-count>01 / 05</span>
                   </div>
                 </div>
-              </a>
+              </div>
               <div class="project-caption">
                 <div class="project-caption__main">
                   <h4 class="project-title">
                     <a href="#project/eskava">Eskava — Social Media Campaign</a>
                   </h4>
-                  <p class="project-category">Social Media Design · 5 Slides</p>
+                  <p class="project-category">Social Media</p>
                 </div>
-                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
+                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank"
+                  rel="noopener noreferrer">Behance</a>
               </div>
             </article>
 
             <!-- 02. ISHBILIA (4 IMAGES — AUTO SLIDESHOW) -->
             <article class="project-item reveal" data-category="social" data-project-id="ishbilia">
-              <a class="project-media-link" href="#project/ishbilia" aria-label="Open case study: Ishbilia — Social Media Series">
+              <div class="project-media-link" role="group" aria-label="Open case study: Ishbilia — Social Media Series">
                 <div class="project-media" data-slideshow data-interval="3500">
-                  <img class="project-slide is-active" src="assets/Designs/ishbilaia/ishbilia-01.jpg" alt="Ishbilia series slide 1" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/ishbilaia/ishbilia-02.jpg" alt="Ishbilia series slide 2" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/ishbilaia/ishbilia-03.jpg" alt="Ishbilia series slide 3" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/ishbilaia/ishbilia-04.jpg" alt="Ishbilia series slide 4" loading="lazy" decoding="async" />
+                  <img class="project-slide is-active" src="assets/Designs/ishbilaia/ishbilia-01.jpg"
+                    alt="Ishbilia series slide 1" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/ishbilaia/ishbilia-02.jpg"
+                    alt="Ishbilia series slide 2" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/ishbilaia/ishbilia-03.jpg"
+                    alt="Ishbilia series slide 3" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/ishbilaia/ishbilia-04.jpg"
+                    alt="Ishbilia series slide 4" loading="lazy" decoding="async" />
+                  <button type="button" class="slideshow-arrow slideshow-arrow--prev" data-slide-prev
+                    aria-label="Previous image">‹</button>
+                  <button type="button" class="slideshow-arrow slideshow-arrow--next" data-slide-next
+                    aria-label="Next image">›</button>
                   <div class="slideshow-indicator" aria-hidden="true">
                     <div class="slideshow-bars">
                       <span class="slideshow-bar is-active"></span>
@@ -268,27 +213,37 @@
                     <span class="slideshow-count" data-slideshow-count>01 / 04</span>
                   </div>
                 </div>
-              </a>
+              </div>
               <div class="project-caption">
                 <div class="project-caption__main">
                   <h4 class="project-title">
                     <a href="#project/ishbilia">Ishbilia — Social Media Series</a>
                   </h4>
-                  <p class="project-category">Social Media Design · 4 Slides</p>
+                  <p class="project-category">Social Media</p>
                 </div>
-                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
+                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank"
+                  rel="noopener noreferrer">Behance</a>
               </div>
             </article>
 
             <!-- 03. AQRABLAK CAMPAIGN SERIES 02 (5 IMAGES — AUTO SLIDESHOW) -->
             <article class="project-item reveal" data-category="social" data-project-id="aqrablak-02">
-              <a class="project-media-link" href="#project/aqrablak-02" aria-label="Open case study: Aqrablak — Campaign Series 02">
+              <div class="project-media-link" role="group" aria-label="Open case study: Aqrablak — Campaign Series 02">
                 <div class="project-media" data-slideshow data-interval="3800">
-                  <img class="project-slide is-active" src="assets/Designs/Aqrab-02/Aqrablak-2-01.jpg" alt="Aqrablak campaign series 02 slide 1" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Aqrab-02/Aqrablak-2-02.jpg" alt="Aqrablak campaign series 02 slide 2" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Aqrab-02/Aqrablak-2-03.jpg" alt="Aqrablak campaign series 02 slide 3" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Aqrab-02/Aqrablak-2-04.jpg" alt="Aqrablak campaign series 02 slide 4" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Aqrab-02/Aqrablak-2-05.jpg" alt="Aqrablak campaign series 02 slide 5" loading="lazy" decoding="async" />
+                  <img class="project-slide is-active" src="assets/Designs/Aqrab-02/Aqrablak-2-01.jpg"
+                    alt="Aqrablak campaign series 02 slide 1" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Aqrab-02/Aqrablak-2-02.jpg"
+                    alt="Aqrablak campaign series 02 slide 2" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Aqrab-02/Aqrablak-2-03.jpg"
+                    alt="Aqrablak campaign series 02 slide 3" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Aqrab-02/Aqrablak-2-04.jpg"
+                    alt="Aqrablak campaign series 02 slide 4" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Aqrab-02/Aqrablak-2-05.jpg"
+                    alt="Aqrablak campaign series 02 slide 5" loading="lazy" decoding="async" />
+                  <button type="button" class="slideshow-arrow slideshow-arrow--prev" data-slide-prev
+                    aria-label="Previous image">‹</button>
+                  <button type="button" class="slideshow-arrow slideshow-arrow--next" data-slide-next
+                    aria-label="Next image">›</button>
                   <div class="slideshow-indicator" aria-hidden="true">
                     <div class="slideshow-bars">
                       <span class="slideshow-bar is-active"></span>
@@ -300,25 +255,33 @@
                     <span class="slideshow-count" data-slideshow-count>01 / 05</span>
                   </div>
                 </div>
-              </a>
+              </div>
               <div class="project-caption">
                 <div class="project-caption__main">
                   <h4 class="project-title">
                     <a href="#project/aqrablak-02">Aqrablak — Campaign Series 02</a>
                   </h4>
-                  <p class="project-category">Social Media Design · 5 Slides</p>
+                  <p class="project-category">Social Media</p>
                 </div>
-                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
+                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank"
+                  rel="noopener noreferrer">Behance</a>
               </div>
             </article>
 
             <!-- 04. AQRABLAK CAMPAIGN SERIES 03 (3 IMAGES — AUTO SLIDESHOW) -->
             <article class="project-item reveal" data-category="social" data-project-id="aqrablak-03">
-              <a class="project-media-link" href="#project/aqrablak-03" aria-label="Open case study: Aqrablak — Campaign Series 03">
+              <div class="project-media-link" role="group" aria-label="Open case study: Aqrablak — Campaign Series 03">
                 <div class="project-media" data-slideshow data-interval="3400">
-                  <img class="project-slide is-active" src="assets/Designs/Aqrab-03/Aqrablak-3-01.jpg" alt="Aqrablak campaign series 03 slide 1" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Aqrab-03/Aqrablak-3-02.jpg" alt="Aqrablak campaign series 03 slide 2" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Aqrab-03/Aqrablak-3-03.jpg" alt="Aqrablak campaign series 03 slide 3" loading="lazy" decoding="async" />
+                  <img class="project-slide is-active" src="assets/Designs/Aqrab-03/Aqrablak-3-01.jpg"
+                    alt="Aqrablak campaign series 03 slide 1" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Aqrab-03/Aqrablak-3-02.jpg"
+                    alt="Aqrablak campaign series 03 slide 2" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Aqrab-03/Aqrablak-3-03.jpg"
+                    alt="Aqrablak campaign series 03 slide 3" loading="lazy" decoding="async" />
+                  <button type="button" class="slideshow-arrow slideshow-arrow--prev" data-slide-prev
+                    aria-label="Previous image">‹</button>
+                  <button type="button" class="slideshow-arrow slideshow-arrow--next" data-slide-next
+                    aria-label="Next image">›</button>
                   <div class="slideshow-indicator" aria-hidden="true">
                     <div class="slideshow-bars">
                       <span class="slideshow-bar is-active"></span>
@@ -328,26 +291,35 @@
                     <span class="slideshow-count" data-slideshow-count>01 / 03</span>
                   </div>
                 </div>
-              </a>
+              </div>
               <div class="project-caption">
                 <div class="project-caption__main">
                   <h4 class="project-title">
                     <a href="#project/aqrablak-03">Aqrablak — Campaign Series 03</a>
                   </h4>
-                  <p class="project-category">Social Media Design · 3 Slides</p>
+                  <p class="project-category">Social Media</p>
                 </div>
-                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
+                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank"
+                  rel="noopener noreferrer">Behance</a>
               </div>
             </article>
 
             <!-- 05. EID CAMPAIGN (4 IMAGES — AUTO SLIDESHOW) -->
             <article class="project-item reveal" data-category="social" data-project-id="eid-campaign">
-              <a class="project-media-link" href="#project/eid-campaign" aria-label="Open case study: Eid — Seasonal Social Campaign">
+              <div class="project-media-link" role="group" aria-label="Open case study: Eid — Seasonal Social Campaign">
                 <div class="project-media" data-slideshow data-interval="3600">
-                  <img class="project-slide is-active" src="assets/Designs/Aid/Aid-01.jpg" alt="Eid campaign slide 1" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Aid/Aid-02.jpg" alt="Eid campaign slide 2" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Aid/Aid-03.jpg" alt="Eid campaign slide 3" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/Aid/Aid-04.jpg" alt="Eid campaign slide 4" loading="lazy" decoding="async" />
+                  <img class="project-slide is-active" src="assets/Designs/Aid/Aid-01.jpg" alt="Eid campaign slide 1"
+                    loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Aid/Aid-02.jpg" alt="Eid campaign slide 2"
+                    loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Aid/Aid-03.jpg" alt="Eid campaign slide 3"
+                    loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/Aid/Aid-04.jpg" alt="Eid campaign slide 4"
+                    loading="lazy" decoding="async" />
+                  <button type="button" class="slideshow-arrow slideshow-arrow--prev" data-slide-prev
+                    aria-label="Previous image">‹</button>
+                  <button type="button" class="slideshow-arrow slideshow-arrow--next" data-slide-next
+                    aria-label="Next image">›</button>
                   <div class="slideshow-indicator" aria-hidden="true">
                     <div class="slideshow-bars">
                       <span class="slideshow-bar is-active"></span>
@@ -358,24 +330,31 @@
                     <span class="slideshow-count" data-slideshow-count>01 / 04</span>
                   </div>
                 </div>
-              </a>
+              </div>
               <div class="project-caption">
                 <div class="project-caption__main">
                   <h4 class="project-title">
                     <a href="#project/eid-campaign">Eid — Seasonal Social Campaign</a>
                   </h4>
-                  <p class="project-category">Social Media Design · 4 Slides</p>
+                  <p class="project-category">Social Media</p>
                 </div>
-                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
+                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank"
+                  rel="noopener noreferrer">Behance</a>
               </div>
             </article>
 
             <!-- 06. ZAMZAM (2 IMAGES — AUTO SLIDESHOW) -->
             <article class="project-item reveal" data-category="social" data-project-id="zamzam">
-              <a class="project-media-link" href="#project/zamzam" aria-label="Open case study: Zamzam — Social Media Series">
+              <div class="project-media-link" role="group" aria-label="Open case study: Zamzam — Social Media Series">
                 <div class="project-media" data-slideshow data-interval="3500">
-                  <img class="project-slide is-active" src="assets/Designs/zamzam/zamzam-01.jpg" alt="Zamzam social media slide 1" loading="lazy" decoding="async" />
-                  <img class="project-slide" src="assets/Designs/zamzam/zamzam-002.jpg" alt="Zamzam social media slide 2" loading="lazy" decoding="async" />
+                  <img class="project-slide is-active" src="assets/Designs/zamzam/zamzam-01.jpg"
+                    alt="Zamzam social media slide 1" loading="lazy" decoding="async" />
+                  <img class="project-slide" src="assets/Designs/zamzam/zamzam-002.jpg"
+                    alt="Zamzam social media slide 2" loading="lazy" decoding="async" />
+                  <button type="button" class="slideshow-arrow slideshow-arrow--prev" data-slide-prev
+                    aria-label="Previous image">‹</button>
+                  <button type="button" class="slideshow-arrow slideshow-arrow--next" data-slide-next
+                    aria-label="Next image">›</button>
                   <div class="slideshow-indicator" aria-hidden="true">
                     <div class="slideshow-bars">
                       <span class="slideshow-bar is-active"></span>
@@ -384,23 +363,26 @@
                     <span class="slideshow-count" data-slideshow-count>01 / 02</span>
                   </div>
                 </div>
-              </a>
+              </div>
               <div class="project-caption">
                 <div class="project-caption__main">
                   <h4 class="project-title">
                     <a href="#project/zamzam">Zamzam — Social Media Series</a>
                   </h4>
-                  <p class="project-category">Social Media Design · 2 Slides</p>
+                  <p class="project-category">Social Media</p>
                 </div>
-                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
+                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank"
+                  rel="noopener noreferrer">Behance</a>
               </div>
             </article>
 
             <!-- 07. AQRABLAK KEY VISUAL 01 (SINGLE IMAGE — STATIC) -->
             <article class="project-item reveal" data-category="social" data-project-id="aqrablak-01">
-              <a class="project-media-link" href="#project/aqrablak-01" aria-label="Open case study: Aqrablak — Key Visual 01">
+              <a class="project-media-link" href="#project/aqrablak-01"
+                aria-label="Open case study: Aqrablak — Key Visual 01">
                 <div class="project-media">
-                  <img class="project-static-img" src="assets/Designs/Aqrab-01/Aqrablak-01.jpg" alt="Aqrablak key visual social media design" loading="lazy" decoding="async" />
+                  <img class="project-static-img" src="assets/Designs/Aqrab-01/Aqrablak-01.jpg"
+                    alt="Aqrablak key visual social media design" loading="lazy" decoding="async" />
                 </div>
               </a>
               <div class="project-caption">
@@ -408,17 +390,20 @@
                   <h4 class="project-title">
                     <a href="#project/aqrablak-01">Aqrablak — Key Visual 01</a>
                   </h4>
-                  <p class="project-category">Social Media Design · Key Visual</p>
+                  <p class="project-category">Social Media</p>
                 </div>
-                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
+                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank"
+                  rel="noopener noreferrer">Behance</a>
               </div>
             </article>
 
             <!-- 08. MGM3 (SINGLE IMAGE — STATIC) -->
             <article class="project-item reveal" data-category="social" data-project-id="mgm3">
-              <a class="project-media-link" href="#project/mgm3" aria-label="Open case study: Mgm3 — Social Media Visual">
+              <a class="project-media-link" href="#project/mgm3"
+                aria-label="Open case study: Mgm3 — Social Media Visual">
                 <div class="project-media">
-                  <img class="project-static-img" src="assets/Designs/mgm3/mgm3-01.jpg" alt="Mgm3 social media visual" loading="lazy" decoding="async" />
+                  <img class="project-static-img" src="assets/Designs/mgm3/mgm3-01.jpg" alt="Mgm3 social media visual"
+                    loading="lazy" decoding="async" />
                 </div>
               </a>
               <div class="project-caption">
@@ -426,9 +411,10 @@
                   <h4 class="project-title">
                     <a href="#project/mgm3">Mgm3 — Social Media Visual</a>
                   </h4>
-                  <p class="project-category">Social Media Design · Single Post</p>
+                  <p class="project-category">Social Media</p>
                 </div>
-                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
+                <a class="project-ext" href="https://www.behance.net/momoooooreda" target="_blank"
+                  rel="noopener noreferrer">Behance</a>
               </div>
             </article>
           </div>
@@ -438,29 +424,19 @@
         <div class="work-group work-group--thumbnails" id="thumbnails" data-work-group="thumbnails">
           <div class="work-group__header reveal">
             <div>
-              <p class="work-group__eyebrow">02 / Thumbnail Design</p>
-              <h3 class="work-group__title">YouTube &amp; Video Thumbnails</h3>
+              <p class="work-group__eyebrow">02 / THUMBNAILS</p>
+              <h3 class="work-group__title">YouTube Thumbnails</h3>
             </div>
-            <span class="work-group__count">01 — 02 · 16:9 Landscape</span>
           </div>
 
           <div class="projects-grid projects-grid--thumbnails">
             <!-- THUMBNAIL 01 -->
             <article class="project-item reveal" data-category="thumbnails" data-project-id="thumbnail-01">
-              <button
-                type="button"
-                class="project-media-link project-media-trigger"
-                data-thumbnail-preview="0"
-                aria-label="Preview Al-Mu'min Al-Qawi thumbnail design in 16:9"
-              >
+              <button type="button" class="project-media-link project-media-trigger" data-thumbnail-preview="0"
+                aria-label="Preview Al-Mu'min Al-Qawi thumbnail design in 16:9">
                 <div class="project-media project-media--thumbnail">
-                  <img
-                    class="project-thumbnail-img"
-                    src="assets/Designs/Thumbnail/thumbnail-01.jpg"
-                    alt="Al-Mu'min Al-Qawi YouTube thumbnail design"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="project-thumbnail-img" src="assets/Designs/Thumbnail/thumbnail-01.jpg"
+                    alt="Al-Mu'min Al-Qawi YouTube thumbnail design" loading="lazy" decoding="async" />
                 </div>
               </button>
               <div class="project-caption">
@@ -468,13 +444,9 @@
                   <h4 class="project-title">
                     <a href="#project/thumbnail-01">Al-Mu'min Al-Qawi — Thumbnail</a>
                   </h4>
-                  <p class="project-category">Thumbnail Design · 16:9</p>
+                  <p class="project-category">Thumbnail</p>
                 </div>
-                <button
-                  type="button"
-                  class="project-ext"
-                  data-thumbnail-preview="0"
-                >
+                <button type="button" class="project-ext" data-thumbnail-preview="0">
                   Preview 16:9
                 </button>
               </div>
@@ -482,20 +454,11 @@
 
             <!-- THUMBNAIL 02 -->
             <article class="project-item reveal" data-category="thumbnails" data-project-id="thumbnail-02">
-              <button
-                type="button"
-                class="project-media-link project-media-trigger"
-                data-thumbnail-preview="1"
-                aria-label="Preview Checkmate thumbnail design in 16:9"
-              >
+              <button type="button" class="project-media-link project-media-trigger" data-thumbnail-preview="1"
+                aria-label="Preview Checkmate thumbnail design in 16:9">
                 <div class="project-media project-media--thumbnail">
-                  <img
-                    class="project-thumbnail-img"
-                    src="assets/Designs/Thumbnail/thumbnail-02.jpg"
-                    alt="Checkmate YouTube thumbnail design"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="project-thumbnail-img" src="assets/Designs/Thumbnail/thumbnail-02.jpg"
+                    alt="Checkmate YouTube thumbnail design" loading="lazy" decoding="async" />
                 </div>
               </button>
               <div class="project-caption">
@@ -503,13 +466,9 @@
                   <h4 class="project-title">
                     <a href="#project/thumbnail-02">Checkmate — Thumbnail</a>
                   </h4>
-                  <p class="project-category">Thumbnail Design · 16:9</p>
+                  <p class="project-category">Thumbnail</p>
                 </div>
-                <button
-                  type="button"
-                  class="project-ext"
-                  data-thumbnail-preview="1"
-                >
+                <button type="button" class="project-ext" data-thumbnail-preview="1">
                   Preview 16:9
                 </button>
               </div>
@@ -521,111 +480,146 @@
         <div class="work-group work-group--reels" id="reels" data-work-group="reels">
           <div class="work-group__header reveal">
             <div>
-              <p class="work-group__eyebrow">03 / Reels &amp; Video Editing</p>
-              <h3 class="work-group__title">Vertical Motion &amp; Short-Form Cuts</h3>
+              <p class="work-group__eyebrow">03 / VIDEO</p>
+              <h3 class="work-group__title">Short-form Video</h3>
             </div>
-            <span class="work-group__count">01 — 03 · 9:16 Vertical</span>
           </div>
 
           <div class="projects-grid projects-grid--reels">
             <!-- REEL 01 -->
             <article class="project-item reveal" data-category="reels" data-project-id="commercial-ad">
               <div class="project-media project-media--video">
-                <video class="project-video" controls playsinline preload="metadata" poster="assets/Video/video-Ad.png">
+                <video class="project-video" muted loop playsinline preload="none" poster="assets/Video/video-Ad.png"
+                  aria-hidden="true">
                   <source src="assets/Video/video-Ad.mp4" type="video/mp4" />
                 </video>
+                <button type="button" class="video-card__trigger" data-video-open aria-label="Play Commercial Ad Edit">
+                  <span class="video-card__play" aria-hidden="true"><span class="video-card__play-icon"></span></span>
+                  <span class="video-card__meta"><span>WATCH REEL</span><span aria-hidden="true">↗</span></span>
+                </button>
               </div>
               <div class="project-caption">
                 <div class="project-caption__main">
                   <h4 class="project-title">
                     <a href="#project/commercial-ad">Commercial Ad Edit</a>
                   </h4>
-                  <p class="project-category">Reels Video Editing · 9:16</p>
+                  <p class="project-category">Video Editing</p>
                 </div>
-                <a class="project-ext" href="https://www.instagram.com/moooooreda" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="project-ext" href="https://www.instagram.com/moooooreda" target="_blank"
+                  rel="noopener noreferrer">Instagram</a>
               </div>
             </article>
 
             <!-- REEL 02 -->
             <article class="project-item reveal" data-category="reels" data-project-id="hasad-reel">
               <div class="project-media project-media--video">
-                <video class="project-video" controls playsinline preload="metadata" poster="assets/Video/video-hasad.png">
+                <video class="project-video" muted loop playsinline preload="none" poster="assets/Video/video-hasad.png"
+                  aria-hidden="true">
                   <source src="assets/Video/video-hasad.mp4" type="video/mp4" />
                 </video>
+                <button type="button" class="video-card__trigger" data-video-open
+                  aria-label="Play Hasad — Short-Form Reel">
+                  <span class="video-card__play" aria-hidden="true"><span class="video-card__play-icon"></span></span>
+                  <span class="video-card__meta"><span>WATCH REEL</span><span aria-hidden="true">↗</span></span>
+                </button>
               </div>
               <div class="project-caption">
                 <div class="project-caption__main">
                   <h4 class="project-title">
                     <a href="#project/hasad-reel">Hasad — Short-Form Reel</a>
                   </h4>
-                  <p class="project-category">Reels Video Editing · 9:16</p>
+                  <p class="project-category">Video Editing</p>
                 </div>
-                <a class="project-ext" href="https://www.instagram.com/moooooreda" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="project-ext" href="https://www.instagram.com/moooooreda" target="_blank"
+                  rel="noopener noreferrer">Instagram</a>
               </div>
             </article>
 
             <!-- REEL 03 -->
             <article class="project-item reveal" data-category="reels" data-project-id="real-estate-reel">
               <div class="project-media project-media--video">
-                <video class="project-video" controls playsinline preload="metadata" poster="assets/Video/video-realestate.png">
+                <video class="project-video" muted loop playsinline preload="none"
+                  poster="assets/Video/video-realestate.png" aria-hidden="true">
                   <source src="assets/Video/video-realestate.mp4" type="video/mp4" />
                 </video>
+                <button type="button" class="video-card__trigger" data-video-open
+                  aria-label="Play Real Estate — Promotional Reel">
+                  <span class="video-card__play" aria-hidden="true"><span class="video-card__play-icon"></span></span>
+                  <span class="video-card__meta"><span>WATCH REEL</span><span aria-hidden="true">↗</span></span>
+                </button>
               </div>
               <div class="project-caption">
                 <div class="project-caption__main">
                   <h4 class="project-title">
                     <a href="#project/real-estate-reel">Real Estate — Promotional Reel</a>
                   </h4>
-                  <p class="project-category">Reels Video Editing · 9:16</p>
+                  <p class="project-category">Video Editing</p>
                 </div>
-                <a class="project-ext" href="https://www.instagram.com/moooooreda" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="project-ext" href="https://www.instagram.com/moooooreda" target="_blank"
+                  rel="noopener noreferrer">Instagram</a>
               </div>
             </article>
+
+            <!-- REEL 03 -->
+            <article class="project-item reveal" data-category="reels" data-project-id="real-educational-Ad">
+              <div class="project-media project-media--video">
+                <video class="project-video" muted loop playsinline preload="none" aria-hidden="true">
+                  <source src="assets/Video/Certira.mp4" type="video/mp4" />
+                </video>
+                <button type="button" class="video-card__trigger" data-video-open
+                  aria-label="Play Certira — Promotional Reel">
+                  <span class="video-card__play" aria-hidden="true"><span class="video-card__play-icon"></span></span>
+                  <span class="video-card__meta"><span>WATCH REEL</span><span aria-hidden="true">↗</span></span>
+                </button>
+              </div>
+              <div class="project-caption">
+                <div class="project-caption__main">
+                  <h4 class="project-title">
+                    <a href="#project/real-educational-Ad">Certira — Promotional Reel</a>
+                  </h4>
+                  <p class="project-category">Video Editing</p>
+                </div>
+                <a class="project-ext" href="https://www.instagram.com/moooooreda" target="_blank"
+                  rel="noopener noreferrer">Instagram</a>
+              </div>
+            </article>
+
+
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03. ABOUT — EDITORIAL STATEMENT SECTION -->
+    <!-- 03. ABOUT — PORTRAIT + ESSENTIAL DETAILS -->
     <section class="about-section" id="about" aria-labelledby="about-heading">
       <div class="container about-layout">
-        <div class="about-statement-col reveal">
-          <p class="section-eyebrow section-eyebrow--about" id="about-heading">About</p>
-          <p class="about-statement">
-            I combine typography, disciplined composition, and visual storytelling to build clear,
-            consistent design systems for digital brands.
-          </p>
-        </div>
-
         <div class="about-details-col reveal">
-          <p class="about-bio">
-            I am Mohamed Reda, a Graphic Designer with over three years of practical experience in
-            visual communication and social media design. Currently, I work as a Graphic Designer at
-            Aqrablak, producing daily digital design and campaign visuals across social channels.
+          <p class="section-eyebrow">About / 01</p>
+          <h2 class="about-heading" id="about-heading">Mohamed Reda</h2>
+          <p class="about-statement">
+            Graphic Designer focused on clear visuals, strong composition, and meaningful digital content.
           </p>
           <p class="about-bio">
-            Alongside my core graphic design practice, I support campaigns with short-form video
-            editing and motion graphics, while pursuing Computer Science studies at Mansoura
-            University (expected graduation in 2030) to pair creative direction with structured
-            technical thinking.
+            3+ years of hands-on design experience. Currently designing at Aqrablak, with additional work in
+            short-form video editing and motion graphics.
           </p>
 
           <dl class="about-facts">
             <div>
-              <dt>Primary Discipline</dt>
-              <dd>Graphic Design</dd>
+              <dt>Experience</dt>
+              <dd>3+ Years</dd>
             </div>
             <div>
               <dt>Current Role</dt>
-              <dd>Graphic Designer at Aqrablak (2023 – Present)</dd>
+              <dd>Graphic Designer · Aqrablak</dd>
             </div>
             <div>
-              <dt>Supporting Craft</dt>
-              <dd>Reels Video Editing &amp; Motion</dd>
+              <dt>Additional Craft</dt>
+              <dd>Video Editing &amp; Motion</dd>
             </div>
             <div>
               <dt>Education</dt>
-              <dd>Computer Science, Mansoura University</dd>
+              <dd>Computer Science · Mansoura University</dd>
             </div>
           </dl>
         </div>
@@ -745,57 +739,41 @@
         <div class="contact-hero reveal">
           <p class="section-eyebrow">Contact</p>
           <h2 class="contact-headline" id="contact-heading">Let’s work together.</h2>
-          <p class="contact-sub">Available for freelance collaborations and graphic design inquiries.</p>
-
-          <a class="contact-email-large" href="mailto:contact.mo.reda@gmail.com">
-            contact.mo.reda@gmail.com
-          </a>
+          <p class="contact-sub">Have a project in mind? Get in touch.</p>
         </div>
 
         <div class="contact-grid reveal">
-          <div class="contact-direct-col">
-            <div class="contact-detail">
-              <span class="contact-detail__label">WhatsApp</span>
-              <a class="contact-detail__value" href="https://wa.me/201104618192" target="_blank" rel="noopener noreferrer">
-                01104618192
-              </a>
-            </div>
+          <a class="contact-card" href="mailto:contact.mo.reda@gmail.com">
+            <span class="contact-card__label">Email</span>
+            <span class="contact-card__value">contact.mo.reda@gmail.com</span>
+            <span class="contact-card__arrow" aria-hidden="true">↗</span>
+          </a>
 
-            <div class="contact-detail">
-              <span class="contact-detail__label">Profiles</span>
-              <ul class="contact-social-list">
-                <li><a href="https://www.instagram.com/moooooreda" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-                <li><a href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a></li>
-                <li><a href="https://www.linkedin.com/in/mohamed-reda-8818ba381" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href="https://github.com/moooooreda" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="https://pin.it/4LmBrqXV8" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
-              </ul>
-            </div>
-          </div>
+          <a class="contact-card" href="tel:+201104618192">
+            <span class="contact-card__label">Phone</span>
+            <span class="contact-card__value">01104618192</span>
+            <span class="contact-card__arrow" aria-hidden="true">↗</span>
+          </a>
 
-          <form class="contact-form" id="contactForm" novalidate>
-            <div class="form-row">
-              <label for="senderName">Name</label>
-              <input id="senderName" name="name" type="text" autocomplete="name" placeholder="Your name" required />
-            </div>
+          <a class="contact-card" href="https://wa.me/201104618192" target="_blank" rel="noopener noreferrer">
+            <span class="contact-card__label">WhatsApp</span>
+            <span class="contact-card__value">01104618192</span>
+            <span class="contact-card__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
 
-            <div class="form-row">
-              <label for="senderEmail">Email</label>
-              <input id="senderEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
-            </div>
-
-            <div class="form-row">
-              <label for="senderMessage">Message</label>
-              <textarea id="senderMessage" name="message" rows="3" placeholder="Tell me about your project..." required></textarea>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="editorial-btn editorial-btn--primary">Send Message</button>
-              <span class="form-note">Static preview — direct replies via email or WhatsApp.</span>
-            </div>
-
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          </form>
+        <div class="contact-bottom reveal">
+          <span class="contact-bottom__label">Find me elsewhere</span>
+          <ul class="contact-social-list">
+            <li><a href="https://www.instagram.com/moooooreda" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </li>
+            <li><a href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">Behance</a>
+            </li>
+            <li><a href="https://www.linkedin.com/in/mohamed-reda-8818ba381" target="_blank"
+                rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/moooooreda" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://pin.it/4LmBrqXV8" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -804,28 +782,16 @@
   <!-- =========================================================================
        16:9 THUMBNAIL DETAILED PREVIEW MODAL
        ========================================================================= -->
-  <div
-    class="thumbnail-modal"
-    id="thumbnailModal"
-    hidden
-    aria-hidden="true"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="thumbnailModalTitle"
-  >
+  <div class="thumbnail-modal" id="thumbnailModal" hidden aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="thumbnailModalTitle">
     <div class="thumbnail-modal__inner container">
       <div class="thumbnail-modal__bar">
         <div>
-          <p class="thumbnail-modal__eyebrow">Thumbnail Design · 16:9</p>
+          <p class="thumbnail-modal__eyebrow">Thumbnail</p>
           <h2 class="thumbnail-modal__title" id="thumbnailModalTitle">Thumbnail Preview</h2>
         </div>
 
-        <button
-          type="button"
-          class="menu-trigger"
-          id="thumbnailModalClose"
-          aria-label="Close thumbnail preview"
-        >
+        <button type="button" class="menu-trigger" id="thumbnailModalClose" aria-label="Close thumbnail preview">
           <span>Close</span>
         </button>
       </div>
@@ -848,42 +814,59 @@
   </div>
 
   <!-- =========================================================================
+       CINEMATIC REEL VIEWER
+       ========================================================================= -->
+  <div class="video-lightbox" id="videoLightbox" hidden aria-hidden="true">
+    <div class="video-lightbox__inner container" role="dialog" aria-modal="true" aria-labelledby="videoLightboxTitle">
+      <div class="video-lightbox__bar">
+        <div class="video-lightbox__heading">
+          <p class="video-lightbox__eyebrow" id="videoLightboxCategory">REELS &amp; VIDEO EDITING</p>
+          <h2 class="video-lightbox__title" id="videoLightboxTitle">Video Preview</h2>
+        </div>
+        <div class="video-lightbox__bar-side">
+          <span class="video-lightbox__counter" id="videoLightboxCounter">01 / 04</span>
+          <button type="button" class="video-lightbox__fullscreen" id="videoLightboxFullscreen"
+            aria-label="View video full screen" aria-pressed="false">
+            <span aria-hidden="true">⛶</span><span>FULL SCREEN</span>
+          </button>
+          <button type="button" class="menu-trigger" id="videoLightboxClose" aria-label="Close video preview">
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="video-lightbox__stage" id="videoLightboxStage">
+        <button type="button" class="video-lightbox__arrow video-lightbox__arrow--prev" id="videoLightboxPrev"
+          aria-label="Previous video">←</button>
+        <video class="video-lightbox__video" id="videoLightboxPlayer" controls playsinline preload="metadata">
+          <source src="" type="video/mp4" />
+        </video>
+        <button type="button" class="video-lightbox__arrow video-lightbox__arrow--next" id="videoLightboxNext"
+          aria-label="Next video">→</button>
+      </div>
+
+      <div class="video-lightbox__footer">
+        <span>SELECTED MOTION WORK</span>
+        <span>Use ← → to navigate · ESC to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
        PROJECT CASE STUDY DETAIL VIEW (ROUTE: #project/<id>)
        ========================================================================= -->
   <section class="case-study" id="caseStudyView" hidden aria-hidden="true" aria-labelledby="caseStudyTitle">
     <div class="container">
       <div class="case-study__topbar">
-        <a class="case-study__back" href="#work" id="caseStudyBack">← Back to Portfolio</a>
-        <span class="case-study__index" id="caseStudyIndex">01 / 13</span>
+        <a class="case-study__back" href="#work" id="caseStudyBack">← Back to Work</a>
       </div>
 
       <header class="case-study__header">
-        <p class="section-eyebrow" id="caseStudyCategory">Social Media Design</p>
+        <p class="section-eyebrow case-study__category" id="caseStudyCategory">Social Media</p>
         <h1 class="case-study__title" id="caseStudyTitle">Project Title</h1>
         <p class="case-study__desc" id="caseStudyDesc"></p>
-
-        <dl class="case-study__meta">
-          <div>
-            <dt>Role</dt>
-            <dd id="caseStudyRole">Graphic Designer</dd>
-          </div>
-          <div>
-            <dt>Client / Series</dt>
-            <dd id="caseStudyClient">—</dd>
-          </div>
-          <div>
-            <dt>Format</dt>
-            <dd id="caseStudyFormat">—</dd>
-          </div>
-          <div>
-            <dt>External Link</dt>
-            <dd>
-              <a class="case-study__ext-link" id="caseStudyExtLink" href="https://www.behance.net/momoooooreda" target="_blank" rel="noopener noreferrer">
-                View on Behance ↗
-              </a>
-            </dd>
-          </div>
-        </dl>
+        <a class="case-study__ext-link" id="caseStudyExtLink" href="https://www.behance.net/momoooooreda"
+          target="_blank" rel="noopener noreferrer">View project ↗</a>
       </header>
 
       <div class="case-study__gallery" id="caseStudyGallery"></div>
@@ -913,6 +896,21 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+
+  <script>
+    if (typeof window.Lenis === 'function') {
+      window.portfolioLenis = new Lenis({
+        autoRaf: true,
+        anchors: true,
+        smoothWheel: true,
+        lerp: 0.08,
+        wheelMultiplier: 1
+      });
+    }
+  </script>
+
   <script src="js/script.js"></script>
 </body>
+
 </html>
