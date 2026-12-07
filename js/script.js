@@ -7,7 +7,8 @@
    5. Automatic per-project image slideshows
    6. Category filtering across Social Media, Thumbnails & Reels
    7. 16:9 Thumbnail detailed preview modal
-   8. Hash-routed project case study detail view
+   8. Cinematic reel gallery and video lightbox
+   9. Hash-routed project case study detail view
    9. Contact form validation & footer year
    ============================================================================ */
 
@@ -25,97 +26,20 @@
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const PROJECT_DETAILS = {
-    eskava: {
-      client: 'Eskava Specialty Coffee',
-      role: 'Graphic Designer',
-      format: 'Social Media Campaign · 3:4 Portrait · 5 Slides',
-      description:
-        'A five-part visual storytelling campaign for Eskava specialty coffee, pairing Arabic editorial typography and wildlife-inspired narratives with product craftsmanship.',
-    },
-    ishbilia: {
-      client: 'Ishbilia',
-      role: 'Graphic Designer',
-      format: 'Social Media Series · 3:4 Portrait · 4 Slides',
-      description:
-        'A cohesive four-post social media series structured around clear visual hierarchy, balanced Arabic typography, and consistent brand direction.',
-    },
-    'aqrablak-02': {
-      client: 'Aqrablak',
-      role: 'Graphic Designer (In-House)',
-      format: 'Social Media Campaign · 3:4 Portrait · 5 Slides',
-      description:
-        'Five-slide social media campaign created as part of ongoing graphic design production at Aqrablak, built on a structured layout grid and clear messaging.',
-    },
-    'aqrablak-03': {
-      client: 'Aqrablak',
-      role: 'Graphic Designer (In-House)',
-      format: 'Social Media Series · 3:4 Portrait · 3 Slides',
-      description:
-        'Three-part announcement and campaign visual set produced at Aqrablak, optimized for mobile feed readability and consistent brand identity.',
-    },
-    'eid-campaign': {
-      client: 'Seasonal Campaign',
-      role: 'Graphic Designer',
-      format: 'Social Media Series · 3:4 Portrait · 4 Slides',
-      description:
-        'Four-part Eid visual campaign balancing expressive Arabic typography, warm seasonal atmosphere, and disciplined layout composition.',
-    },
-    zamzam: {
-      client: 'Zamzam',
-      role: 'Graphic Designer',
-      format: 'Social Media Series · 3:4 Portrait · 2 Slides',
-      description:
-        'Two-part social media design pair built around focused visual hierarchy and direct product communication.',
-    },
-    'aqrablak-01': {
-      client: 'Aqrablak',
-      role: 'Graphic Designer (In-House)',
-      format: 'Key Visual · 3:4 Portrait',
-      description:
-        'Standalone campaign key visual produced at Aqrablak for social platforms, centered on clean typographic structure and immediate visual clarity.',
-    },
-    mgm3: {
-      client: 'Mgm3',
-      role: 'Graphic Designer',
-      format: 'Social Media Visual · 3:4 Portrait',
-      description:
-        'Focused single-frame social media visual combining structured layout alignment with high-contrast composition.',
-    },
-    'thumbnail-01': {
-      client: 'YouTube Channel Visual',
-      role: 'Graphic Designer',
-      format: 'Thumbnail Design · 16:9 Landscape',
-      description:
-        'High-contrast 16:9 YouTube thumbnail combining monochrome portrait isolation, bold Arabic typography, and focal accent hierarchy for immediate feed readability.',
-    },
-    'thumbnail-02': {
-      client: 'YouTube Channel Visual',
-      role: 'Graphic Designer',
-      format: 'Thumbnail Design · 16:9 Landscape',
-      description:
-        'Cinematic 16:9 chess-themed thumbnail pairing dramatic shadow framing, crisp serif display typography, and centered focal depth.',
-    },
-    'commercial-ad': {
-      client: 'Commercial Production',
-      role: 'Video Editor & Motion Designer',
-      format: 'Vertical Reel · 9:16 MP4',
-      description:
-        'Fast-paced 9:16 commercial reel crafted around rhythmic cuts, sound design, and crisp motion accents tailored for vertical feeds.',
-    },
-    'hasad-reel': {
-      client: 'Hasad',
-      role: 'Video Editor',
-      format: 'Vertical Reel · 9:16 MP4',
-      description:
-        'Dynamic 9:16 vertical edit produced in Premiere Pro and After Effects, focusing on pacing, storytelling flow, and clean visual transitions.',
-    },
-    'real-estate-reel': {
-      client: 'Real Estate Showcase',
-      role: 'Video Editor',
-      format: 'Promotional Reel · 9:16 MP4',
-      description:
-        'Short-form 9:16 promotional real estate reel emphasizing spatial flow, rhythmic pacing, and visual clarity for mobile viewing.',
-    },
+    eskava: { description: 'Five-slide campaign for specialty coffee.' },
+    ishbilia: { description: 'A four-post series with one visual identity.' },
+    'aqrablak-02': { description: 'Social campaign visuals for Aqrablak.' },
+    'aqrablak-03': { description: 'A compact announcement campaign for Aqrablak.' },
+    'eid-campaign': { description: 'Seasonal Eid visuals with a consistent look.' },
+    zamzam: { description: 'Two coordinated social media visuals.' },
+    'aqrablak-01': { description: 'A key visual for Aqrablak social channels.' },
+    mgm3: { description: 'A focused social media visual.' },
+    'thumbnail-01': { description: 'A bold thumbnail with a clear focal point.' },
+    'thumbnail-02': { description: 'A cinematic chess-themed thumbnail.' },
+    'commercial-ad': { description: 'A short commercial edit with rhythmic cuts.' },
+    'hasad-reel': { description: 'A fast-paced short-form reel for Hasad.' },
+    'real-estate-reel': { description: 'A promotional reel for real estate.' },
+    'real-educational-Ad': { description: 'A short promotional reel for Certira.' },
   };
 
   function prefersReducedMotion() {
@@ -182,71 +106,37 @@
   }
 
   /* --------------------------------------------------------------------------
-     2. FULLSCREEN NAVIGATION OVERLAY
+     2. COMPACT HEADER — HIDE ON SCROLL DOWN, REVEAL ON SCROLL UP
      -------------------------------------------------------------------------- */
-  function initNavOverlay() {
-    const menuToggle = document.getElementById('menuToggle');
-    const menuClose = document.getElementById('menuClose');
-    const navOverlay = document.getElementById('navOverlay');
+  function initHeaderAutoHide() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
 
-    if (!menuToggle || !menuClose || !navOverlay) return null;
+    let lastScrollY = window.scrollY || 0;
+    let framePending = false;
 
-    const overlayLinks = navOverlay.querySelectorAll('[data-overlay-link]');
-    let closeTimer = null;
+    function updateHeader() {
+      if (framePending) return;
+      framePending = true;
 
-    function openMenu() {
-      if (closeTimer) {
-        clearTimeout(closeTimer);
-        closeTimer = null;
-      }
-      navOverlay.hidden = false;
-      navOverlay.setAttribute('aria-hidden', 'false');
-      menuToggle.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
+      window.requestAnimationFrame(function () {
+        const currentScrollY = window.scrollY || 0;
+        const movement = currentScrollY - lastScrollY;
 
-      requestAnimationFrame(function () {
-        navOverlay.classList.add('is-open');
-        menuClose.focus();
-      });
-    }
-
-    function closeMenu(restoreFocus) {
-      if (navOverlay.hidden && !navOverlay.classList.contains('is-open')) return;
-
-      navOverlay.classList.remove('is-open');
-      navOverlay.setAttribute('aria-hidden', 'true');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-
-      closeTimer = setTimeout(function () {
-        if (!navOverlay.classList.contains('is-open')) {
-          navOverlay.hidden = true;
+        if (currentScrollY < 72) {
+          header.classList.remove('is-hidden');
+        } else if (movement > 7 && currentScrollY > 140) {
+          header.classList.add('is-hidden');
+        } else if (movement < -7) {
+          header.classList.remove('is-hidden');
         }
-      }, 380);
 
-      if (restoreFocus) {
-        menuToggle.focus();
-      }
+        lastScrollY = currentScrollY;
+        framePending = false;
+      });
     }
 
-    menuToggle.addEventListener('click', openMenu);
-    menuClose.addEventListener('click', function () {
-      closeMenu(true);
-    });
-
-    overlayLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
-        closeMenu(false);
-      });
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && navOverlay.classList.contains('is-open')) {
-        closeMenu(true);
-      }
-    });
-
-    return { close: closeMenu };
+    window.addEventListener('scroll', updateHeader, { passive: true });
   }
 
   /* --------------------------------------------------------------------------
@@ -306,7 +196,7 @@
      -------------------------------------------------------------------------- */
   function initActiveNavHighlight() {
     const navLinks = document.querySelectorAll('.header-quick-nav a');
-    const targets = document.querySelectorAll('main section[id], #thumbnails');
+    const targets = document.querySelectorAll('#work, #about, #contact');
 
     if (!navLinks.length || !targets.length || !('IntersectionObserver' in window)) {
       return;
@@ -341,8 +231,8 @@
     const containers = document.querySelectorAll('[data-slideshow]');
     if (!containers.length) {
       return {
-        refreshAll: function () {},
-        setDetailViewActive: function () {},
+        refreshAll: function () { },
+        setDetailViewActive: function () { },
       };
     }
 
@@ -352,15 +242,15 @@
     const visibilityObserver =
       'IntersectionObserver' in window
         ? new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                const ctrl = entry.target._slideshowController;
-                if (!ctrl) return;
-                ctrl.setInView(entry.isIntersecting);
-              });
-            },
-            { threshold: 0.15 }
-          )
+          function (entries) {
+            entries.forEach(function (entry) {
+              const ctrl = entry.target._slideshowController;
+              if (!ctrl) return;
+              ctrl.setInView(entry.isIntersecting);
+            });
+          },
+          { threshold: 0.15 }
+        )
         : null;
 
     containers.forEach(function (container) {
@@ -400,6 +290,26 @@
           clearInterval(timerId);
           timerId = null;
         }
+      }
+
+      // Manual arrows change only this project's image; they never open a case-study page.
+      const prevButton = container.querySelector('[data-slide-prev]');
+      const nextButton = container.querySelector('[data-slide-next]');
+
+      if (prevButton) {
+        prevButton.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          renderSlide(activeIndex - 1);
+        });
+      }
+
+      if (nextButton) {
+        nextButton.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          renderSlide(activeIndex + 1);
+        });
       }
 
       function canRun() {
@@ -689,6 +599,278 @@
   }
 
   /* --------------------------------------------------------------------------
+     8. CINEMATIC REEL GALLERY + VIDEO LIGHTBOX
+     -------------------------------------------------------------------------- */
+  function initVideoLightbox() {
+    const modal = document.getElementById('videoLightbox');
+    const player = document.getElementById('videoLightboxPlayer');
+    const playerSource = player ? player.querySelector('source') : null;
+    const closeBtn = document.getElementById('videoLightboxClose');
+    const fullscreenBtn = document.getElementById('videoLightboxFullscreen');
+    const stage = document.getElementById('videoLightboxStage');
+    const prevBtn = document.getElementById('videoLightboxPrev');
+    const nextBtn = document.getElementById('videoLightboxNext');
+    const titleEl = document.getElementById('videoLightboxTitle');
+    const categoryEl = document.getElementById('videoLightboxCategory');
+    const counterEl = document.getElementById('videoLightboxCounter');
+    const reelGrid = document.querySelector('.work-group--reels .projects-grid--reels');
+    const cards = reelGrid
+      ? Array.from(reelGrid.querySelectorAll('.project-item[data-project-id]'))
+      : [];
+
+    if (!modal || !player || !playerSource || !cards.length) return null;
+
+    // Shuffle the display order on each page visit; each video remains paired with its own title and source.
+    for (let i = cards.length - 1; i > 0; i -= 1) {
+      const randomIndex = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[randomIndex]] = [cards[randomIndex], cards[i]];
+    }
+
+    cards.forEach(function (card, index) {
+      reelGrid.appendChild(card);
+      const trigger = card.querySelector('[data-video-open]');
+      if (!trigger) return;
+
+      let indexBadge = trigger.querySelector('.video-card__index');
+      if (!indexBadge) {
+        indexBadge = document.createElement('span');
+        indexBadge.className = 'video-card__index';
+        indexBadge.setAttribute('aria-hidden', 'true');
+        trigger.appendChild(indexBadge);
+      }
+      indexBadge.textContent = formatTwoDigits(index + 1);
+    });
+
+    const items = cards.map(function (card) {
+      const video = card.querySelector('.project-video');
+      const source = video ? video.querySelector('source') : null;
+      const titleNode = card.querySelector('.project-title');
+      const categoryNode = card.querySelector('.project-category');
+      const trigger = card.querySelector('[data-video-open]');
+
+      return {
+        card: card,
+        video: video,
+        trigger: trigger,
+        src: source ? source.getAttribute('src') : '',
+        poster: video ? video.getAttribute('poster') || '' : '',
+        title: titleNode ? titleNode.textContent.trim() : 'Selected Reel',
+        category: categoryNode ? categoryNode.textContent.trim() : 'Reels & Video Editing',
+      };
+    }).filter(function (item) {
+      return Boolean(item.video && item.src && item.trigger);
+    });
+
+    if (!items.length) return null;
+
+    let activeIndex = 0;
+    let lastTrigger = null;
+    let closeTimer = null;
+    let previousBodyOverflow = '';
+
+    function pauseCardPreviews() {
+      items.forEach(function (item) {
+        if (!item.video) return;
+        item.video.pause();
+        item.card.querySelector('.project-media--video')?.classList.remove('is-previewing');
+        try {
+          item.video.currentTime = 0;
+        } catch (_) {
+          /* The preview may not have loaded metadata yet. */
+        }
+      });
+    }
+
+    function syncFullscreenButton() {
+      if (!fullscreenBtn) return;
+      const isFullscreen = Boolean(stage && document.fullscreenElement === stage);
+      fullscreenBtn.setAttribute('aria-pressed', String(isFullscreen));
+      fullscreenBtn.setAttribute(
+        'aria-label',
+        isFullscreen ? 'Exit full screen' : 'View video full screen'
+      );
+      const label = fullscreenBtn.querySelector('span:last-child');
+      if (label) label.textContent = isFullscreen ? 'EXIT FULL SCREEN' : 'FULL SCREEN';
+    }
+
+    function toggleFullscreen() {
+      if (!stage) return;
+
+      if (document.fullscreenElement === stage && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () { });
+        return;
+      }
+
+      if (typeof stage.requestFullscreen === 'function') {
+        const request = stage.requestFullscreen();
+        if (request && typeof request.catch === 'function') {
+          request.catch(function () {
+            if (typeof player.webkitEnterFullscreen === 'function') {
+              player.webkitEnterFullscreen();
+            }
+          });
+        }
+      } else if (typeof player.webkitEnterFullscreen === 'function') {
+        player.webkitEnterFullscreen();
+      } else if (typeof player.requestFullscreen === 'function') {
+        player.requestFullscreen().catch(function () { });
+      }
+    }
+
+    function renderItem(index) {
+      activeIndex = (index + items.length) % items.length;
+      const item = items[activeIndex];
+
+      player.pause();
+      playerSource.setAttribute('src', item.src);
+      if (item.poster) {
+        player.setAttribute('poster', item.poster);
+      } else {
+        player.removeAttribute('poster');
+      }
+      player.load();
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (categoryEl) categoryEl.textContent = item.category;
+      if (counterEl) {
+        counterEl.textContent =
+          formatTwoDigits(activeIndex + 1) + ' / ' + formatTwoDigits(items.length);
+      }
+
+      const playPromise = player.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function () {
+          /* Native controls remain available when autoplay is blocked. */
+        });
+      }
+    }
+
+    function openModal(index, trigger) {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+
+      lastTrigger = trigger || document.activeElement;
+      pauseCardPreviews();
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+      renderItem(index);
+
+      requestAnimationFrame(function () {
+        modal.classList.add('is-open');
+        if (closeBtn) closeBtn.focus();
+      });
+    }
+
+    function closeModal(restoreFocus) {
+      if (modal.hidden && !modal.classList.contains('is-open')) return;
+
+      if (stage && document.fullscreenElement === stage && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () { });
+      }
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      player.pause();
+      player.removeAttribute('poster');
+      playerSource.removeAttribute('src');
+      player.load();
+      document.body.style.overflow = previousBodyOverflow;
+
+      closeTimer = setTimeout(function () {
+        if (!modal.classList.contains('is-open')) modal.hidden = true;
+      }, 380);
+
+      if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    items.forEach(function (item, index) {
+      item.video.muted = true;
+      item.video.loop = true;
+      item.video.playsInline = true;
+      item.video.controls = false;
+
+      const media = item.card.querySelector('.project-media--video');
+      item.card.addEventListener('pointerenter', function (event) {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        if (prefersReducedMotion() || modal.classList.contains('is-open')) return;
+        const playPromise = item.video.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(function () {
+            if (media) media.classList.add('is-previewing');
+          }).catch(function () {
+            /* A static poster remains visible when preview playback is unavailable. */
+          });
+        }
+      });
+
+      item.card.addEventListener('pointerleave', function () {
+        item.video.pause();
+        if (media) media.classList.remove('is-previewing');
+        try {
+          item.video.currentTime = 0;
+        } catch (_) {
+          /* Ignore if media metadata has not loaded. */
+        }
+      });
+
+      item.trigger.addEventListener('click', function () {
+        openModal(index, item.trigger);
+      });
+    });
+
+    if (fullscreenBtn) {
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', syncFullscreenButton);
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        closeModal(true);
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        renderItem(activeIndex - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        renderItem(activeIndex + 1);
+      });
+    }
+
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) closeModal(true);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!modal.classList.contains('is-open')) return;
+
+      if (event.key === 'Escape') {
+        closeModal(true);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        renderItem(activeIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        renderItem(activeIndex + 1);
+      } else if (event.key.toLowerCase() === 'f') {
+        event.preventDefault();
+        toggleFullscreen();
+      }
+    });
+
+    return { close: closeModal };
+  }
+
+  /* --------------------------------------------------------------------------
      8. HASH-ROUTED PROJECT CASE STUDY DETAIL VIEW (#project/<id>)
      -------------------------------------------------------------------------- */
   function initCaseStudyRouter(slideshowManager, overlayController, thumbnailModalController) {
@@ -705,11 +887,7 @@
     const titleEl = document.getElementById('caseStudyTitle');
     const categoryEl = document.getElementById('caseStudyCategory');
     const descEl = document.getElementById('caseStudyDesc');
-    const roleEl = document.getElementById('caseStudyRole');
-    const clientEl = document.getElementById('caseStudyClient');
-    const formatEl = document.getElementById('caseStudyFormat');
     const extLinkEl = document.getElementById('caseStudyExtLink');
-    const indexEl = document.getElementById('caseStudyIndex');
     const galleryEl = document.getElementById('caseStudyGallery');
     const prevLinkEl = document.getElementById('caseStudyPrev');
     const prevTitleEl = document.getElementById('caseStudyPrevTitle');
@@ -735,9 +913,6 @@
         category: categoryNode ? categoryNode.textContent.trim() : '',
         extHref: extNode ? extNode.getAttribute('href') : 'https://www.behance.net/momoooooreda',
         extLabel: extNode ? extNode.textContent.trim() : 'Behance',
-        role: details.role || 'Graphic Designer',
-        client: details.client || 'Selected Work',
-        format: details.format || (categoryNode ? categoryNode.textContent.trim() : ''),
         description: details.description || '',
         images: slides.map(function (img) {
           return {
@@ -747,21 +922,164 @@
         }),
         video: video
           ? {
-              src: video.querySelector('source')
-                ? video.querySelector('source').getAttribute('src')
-                : '',
-              poster: video.getAttribute('poster') || '',
-            }
+            src: video.querySelector('source')
+              ? video.querySelector('source').getAttribute('src')
+              : '',
+            poster: video.getAttribute('poster') || '',
+          }
           : null,
       };
     }
 
     function pauseAllVideosInDOM() {
       document.querySelectorAll('video').forEach(function (vid) {
-        if (!vid.paused) {
-          vid.pause();
+        if (!vid.paused) vid.pause();
+      });
+    }
+
+    function createProjectImageCarousel(images, title, categoryType) {
+      const carousel = document.createElement('section');
+      const isThumbnail = categoryType === 'thumbnails';
+      carousel.className = 'project-carousel ' + (isThumbnail ? 'project-carousel--thumbnail' : 'project-carousel--portrait');
+      carousel.setAttribute('aria-label', title + ' image gallery');
+
+      const stage = document.createElement('div');
+      stage.className = 'project-carousel__stage';
+      stage.setAttribute('role', 'group');
+      stage.setAttribute('aria-label', 'Browse project images with the arrows, keyboard, or swipe');
+      stage.tabIndex = 0;
+
+      const cards = images.map(function (imageData, index) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'project-carousel__card';
+        card.setAttribute('aria-label', 'Show image ' + (index + 1) + ' of ' + images.length);
+        card.dataset.imageIndex = String(index);
+
+        const image = document.createElement('img');
+        image.src = imageData.src;
+        image.alt = imageData.alt || title;
+        image.loading = index < 3 ? 'eager' : 'lazy';
+        image.decoding = 'async';
+        image.draggable = false;
+        card.appendChild(image);
+        stage.appendChild(card);
+        return card;
+      });
+
+      let activeIndex = 0;
+      let pointerStart = null;
+      let ignoreCardClick = false;
+      let counter = null;
+
+      function getCardPosition(index) {
+        const count = cards.length;
+        const forward = (index - activeIndex + count) % count;
+        const backward = (activeIndex - index + count) % count;
+
+        if (forward === 0) return 'center';
+        if (count === 2) return activeIndex % 2 === 0 ? 'right' : 'left';
+        if (forward === backward) return 'hidden';
+        if (forward < backward) {
+          if (forward === 1) return 'right';
+          if (forward === 2) return 'far-right';
+        } else {
+          if (backward === 1) return 'left';
+          if (backward === 2) return 'far-left';
+        }
+        return 'hidden';
+      }
+
+      function render(nextIndex) {
+        activeIndex = (nextIndex + cards.length) % cards.length;
+
+        cards.forEach(function (card, index) {
+          const position = getCardPosition(index);
+          const isActive = index === activeIndex;
+          card.dataset.position = position;
+          card.setAttribute('aria-pressed', String(isActive));
+          card.setAttribute('aria-hidden', String(position === 'hidden'));
+          card.tabIndex = position === 'hidden' ? -1 : 0;
+        });
+
+        if (counter) {
+          counter.textContent = formatTwoDigits(activeIndex + 1) + ' / ' + formatTwoDigits(cards.length);
+        }
+      }
+
+      cards.forEach(function (card, index) {
+        card.addEventListener('click', function () {
+          if (ignoreCardClick) {
+            ignoreCardClick = false;
+            return;
+          }
+          render(index);
+        });
+      });
+
+      stage.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          render(activeIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          render(activeIndex + 1);
         }
       });
+
+      stage.addEventListener('pointerdown', function (event) {
+        if (event.pointerType === 'mouse') return;
+        pointerStart = { x: event.clientX, y: event.clientY };
+      }, { passive: true });
+
+      stage.addEventListener('pointerup', function (event) {
+        if (!pointerStart) return;
+        const deltaX = event.clientX - pointerStart.x;
+        const deltaY = event.clientY - pointerStart.y;
+        pointerStart = null;
+
+        if (Math.abs(deltaX) > 36 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+          ignoreCardClick = true;
+          render(activeIndex + (deltaX < 0 ? 1 : -1));
+          window.setTimeout(function () { ignoreCardClick = false; }, 450);
+        }
+      }, { passive: true });
+
+      stage.addEventListener('pointercancel', function () {
+        pointerStart = null;
+      }, { passive: true });
+
+      carousel.appendChild(stage);
+
+      if (cards.length > 1) {
+        const controls = document.createElement('div');
+        controls.className = 'project-carousel__controls';
+
+        const previous = document.createElement('button');
+        previous.type = 'button';
+        previous.className = 'project-carousel__arrow';
+        previous.setAttribute('aria-label', 'Previous image');
+        previous.textContent = '←';
+        previous.addEventListener('click', function () { render(activeIndex - 1); });
+
+        counter = document.createElement('span');
+        counter.className = 'project-carousel__counter';
+        counter.setAttribute('aria-live', 'polite');
+        counter.setAttribute('aria-atomic', 'true');
+
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'project-carousel__arrow';
+        next.setAttribute('aria-label', 'Next image');
+        next.textContent = '→';
+        next.addEventListener('click', function () { render(activeIndex + 1); });
+
+        controls.append(previous, counter, next);
+        carousel.appendChild(controls);
+      }
+
+      render(0);
+      return carousel;
     }
 
     function renderCaseStudy(projectId) {
@@ -776,15 +1094,9 @@
 
       pauseAllVideosInDOM();
 
-      if (indexEl) {
-        indexEl.textContent = formatTwoDigits(idx + 1) + ' / ' + formatTwoDigits(projectOrder.length);
-      }
       if (categoryEl) categoryEl.textContent = data.category;
       if (titleEl) titleEl.textContent = data.title;
       if (descEl) descEl.textContent = data.description;
-      if (roleEl) roleEl.textContent = data.role;
-      if (clientEl) clientEl.textContent = data.client;
-      if (formatEl) formatEl.textContent = data.format;
 
       if (extLinkEl) {
         extLinkEl.setAttribute('href', data.extHref);
@@ -792,18 +1104,18 @@
       }
 
       if (galleryEl) {
-        galleryEl.innerHTML = '';
+        galleryEl.replaceChildren();
 
         if (data.video && data.video.src) {
           const figure = document.createElement('figure');
           figure.className = 'case-study__figure case-study__figure--reel';
+
           const videoEl = document.createElement('video');
           videoEl.controls = true;
           videoEl.playsInline = true;
           videoEl.preload = 'metadata';
-          if (data.video.poster) {
-            videoEl.poster = data.video.poster;
-          }
+          if (data.video.poster) videoEl.poster = data.video.poster;
+
           const sourceEl = document.createElement('source');
           sourceEl.src = data.video.src;
           sourceEl.type = 'video/mp4';
@@ -812,20 +1124,9 @@
           galleryEl.appendChild(figure);
         }
 
-        data.images.forEach(function (imgData) {
-          const figure = document.createElement('figure');
-          figure.className =
-            data.categoryType === 'thumbnails'
-              ? 'case-study__figure case-study__figure--thumbnail'
-              : 'case-study__figure';
-          const imgEl = document.createElement('img');
-          imgEl.src = imgData.src;
-          imgEl.alt = imgData.alt || data.title;
-          imgEl.loading = 'lazy';
-          imgEl.decoding = 'async';
-          figure.appendChild(imgEl);
-          galleryEl.appendChild(figure);
-        });
+        if (data.images.length) {
+          galleryEl.appendChild(createProjectImageCarousel(data.images, data.title, data.categoryType));
+        }
       }
 
       if (prevLinkEl && prevTitleEl) {
@@ -949,14 +1250,17 @@
      -------------------------------------------------------------------------- */
   document.addEventListener('DOMContentLoaded', function () {
     initThemeSystem();
-    const overlayController = initNavOverlay();
+    initHeaderAutoHide();
     initReveal();
     initActiveNavHighlight();
     const slideshowManager = initProjectSlideshows();
     initProjectFilter(slideshowManager);
     const thumbnailModalController = initThumbnailModal();
-    initCaseStudyRouter(slideshowManager, overlayController, thumbnailModalController);
+    initVideoLightbox();
+    initCaseStudyRouter(slideshowManager, null, thumbnailModalController);
     initContactForm();
     updateFooterYear();
   });
 })();
+
+
