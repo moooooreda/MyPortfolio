@@ -3322,4 +3322,8 @@ html {
     height: 14px !important;
   }
 }
-
+@media (max-width: 768px) {
+    .hero-image {
+        margin-top: 25px;
+    }
+}
