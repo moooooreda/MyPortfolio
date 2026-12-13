@@ -7,6 +7,14 @@
   <title>Mohamed Reda — Graphic Designer</title>
   <meta name="description"
     content="Mohamed Reda — Graphic Designer & Visual/Motion Artist. Social media design, thumbnails and reels.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23000'/%3E%3Ctext x='16' y='22.5' font-size='19' text-anchor='middle' fill='%23fff' font-family='Times New Roman,serif'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohamed Reda — Graphic Designer">
+  <meta property="og:description" content="Social media design, YouTube thumbnails and reels by Mohamed Reda.">
+  <meta name="twitter:card" content="summary_large_image">
   <script>(function () { try { var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; var l = localStorage.getItem("lang") === "ar" ? "ar" : "en"; document.documentElement.lang = l } catch (e) { } })()</script>
   <style>
     /* Local Arabic-capable fallbacks (from /assets/font) */
@@ -1110,6 +1118,46 @@
     nav .mid a{position:relative;padding-block:.2rem}
     nav .mid a::after{content:"";position:absolute;left:0;right:0;bottom:-.1rem;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
     nav .mid a:hover::after,nav .mid a.act::after{transform:scaleX(1)}
+
+    /* ===== v7: keyboard focus ===== */
+    :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    nav :focus-visible{outline-color:#fff}
+
+    /* ===== v8: loader ===== */
+    #loader{position:fixed;inset:0;z-index:500;background:var(--bg);color:var(--ink);display:grid;place-content:center;justify-items:center;gap:1.2rem}
+    #loader b{font:400 clamp(2.4rem,7vw,6rem)/1 var(--serif)}
+    #loader i{display:block;width:min(240px,50vw);height:1px;background:currentColor;transform-origin:left}
+
+    /* ===== v9: counter loader ===== */
+    #loader p{font:400 1.05rem/1.6 "Thmanyah","Times New Roman",serif;letter-spacing:0}
+    #loader b{position:absolute;left:clamp(1rem,4.5vw,4.5rem);bottom:clamp(1rem,3vw,2.2rem);font:400 clamp(4rem,16vw,14rem)/.8 var(--serif);font-variant-numeric:tabular-nums}
+
+    /* ===== v10: project viewer ===== */
+    #mLink{display:none}
+    .mb{justify-content:center;gap:1.5rem}
+    .mm img{user-select:none;-webkit-user-drag:none}
+    .thumbs{align-items:center}
+    .thumbs button{position:relative;width:36px}
+    .thumbs button::after{content:"";position:absolute;inset:-12px 0}
+    @media(max-width:600px){.mb{gap:.8rem}.mb .pill{padding:.5rem .9rem;font-size:.8rem}.mt h3{font-size:1.5rem}}
+
+    /* ===== v11: smoother scrolling on phones ===== */
+    .dk{will-change:transform;transition:transform .8s cubic-bezier(.22,.8,.24,1),opacity .5s}
+    .dk::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);transition:opacity .6s;pointer-events:none}
+    @media(hover:none),(pointer:coarse){
+      nav{mix-blend-mode:normal;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+      nav .pill:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      #prog{mix-blend-mode:normal;background:var(--ink)}
+      .dk{box-shadow:0 10px 24px rgba(0,0,0,.18)}
+    }
+
+    /* ===== v12: viewer arrows + slide badge ===== */
+    .sa{position:absolute;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:1.15rem;background:color-mix(in srgb,var(--bg) 80%,transparent);z-index:2;transition:background .3s,color .3s}
+    .sa:hover{background:var(--ink);color:var(--bg)}
+    #sPrev{left:clamp(.6rem,2vw,2rem)}
+    #sNext{right:clamp(.6rem,2vw,2rem)}
+    .dk[data-n]::before{content:attr(data-n);position:absolute;top:.6rem;right:.6rem;z-index:2;padding:.25rem .65rem;border-radius:99px;font-size:.75rem;background:rgba(255,255,255,.88);color:#000}
+    @media(max-width:600px){.sa{width:2.6rem;height:2.6rem}.mb .pill{font-size:.75rem;padding:.5rem .8rem}}
   </style>
 </head>
 
@@ -1117,6 +1165,7 @@
   <div id="cur"></div>
   <div id="ring"></div>
   <div class="fx" id="fx" data-i="fx"></div>
+  <div id="loader" aria-hidden="true"><p lang="ar" dir="rtl">صلِّ على النبي</p><b id="ldn">0</b></div>
   <div id="toast"></div>
   <div id="prog"></div>
 
@@ -1167,6 +1216,7 @@
       </div><button class="pill" id="mClose" data-i="mClose"></button>
     </div>
     <div class="mm" id="mMedia"></div>
+    <button class="sa" id="sPrev" aria-label="Previous">←</button><button class="sa" id="sNext" aria-label="Next">→</button>
     <div class="mb">
       <button class="pill" id="mPrev" data-i="mPrev"></button>
       <div class="thumbs" id="mThumbs"></div>
@@ -1178,7 +1228,7 @@
   <section id="about" class="sec">
     <div class="sh"><span class="label" data-i="aTag"></span><span class="label" data-i="aSide"></span></div>
     <div class="ab">
-      <div class="ph" data-r><img src="assets/hero-portrait.jpeg" alt="Mohamed Reda"></div>
+      <div class="ph" data-r><img src="assets/hero-portrait.jpeg" alt="Mohamed Reda" loading="lazy" decoding="async"></div>
       <div>
         <p class="st" data-r data-i="aStat"></p>
         <div class="cols" data-r>
@@ -1271,9 +1321,10 @@
     gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
     $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); lenis.scrollTo(a.getAttribute("href"), { duration: 1.4 }) }));
     $$("[data-r]").forEach(el => gsap.from(el, { y: 50, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
-    gsap.from("#hCreative", { opacity: 0, y: 50, duration: 1.4, ease: "power3.out" });
-    gsap.from("#hScript", { opacity: 0, filter: "blur(22px)", letterSpacing: "-.06em", yPercent: 18, duration: 1.8, ease: "power3.out", delay: .5, clearProps: "filter,letterSpacing" });
-    gsap.from(".spark", { scale: 0, opacity: 0, duration: 1, stagger: .3, delay: 1, ease: "back.out(2)" });
+    const LD = (() => { try { return matchMedia("(prefers-reduced-motion:reduce)").matches || sessionStorage.getItem("seen") ? 0 : 1.1 } catch (e) { return 1.1 } })();
+    gsap.from("#hCreative", { opacity: 0, y: 50, duration: 1.4, ease: "power3.out", delay: LD });
+    gsap.from("#hScript", { opacity: 0, filter: "blur(22px)", letterSpacing: "-.06em", yPercent: 18, duration: 1.8, ease: "power3.out", delay: .5 + LD, clearProps: "filter,letterSpacing" });
+    gsap.from(".spark", { scale: 0, opacity: 0, duration: 1, stagger: .3, delay: 1 + LD, ease: "back.out(2)" });
 
     /* ---------- THEME ---------- */
     $("#theme").onclick = () => {
@@ -1313,7 +1364,7 @@
       if (mag && mag !== el) { gsap.to(mag, { x: 0, y: 0, duration: .7, ease: "elastic.out(1,.4)" }); mag = null }
       if (el) { mag = el; const b = el.getBoundingClientRect(); gsap.to(el, { x: (e.clientX - b.left - b.width / 2) * .3, y: (e.clientY - b.top - b.height / 2) * .4, duration: .4, ease: "power3.out" }) }
     });
-    addEventListener("resize", () => { measure() });
+    let lw = innerWidth; addEventListener("resize", () => { if (fine && innerWidth !== lw) { lw = innerWidth; measure() } });
 
     /* ---------- CARD GALLERIES: posts / thumbnails / reels ---------- */
     const GROUPS = [["social", "Social Media Posts", "s"], ["thumbs", "YouTube Thumbnails", "t"], ["reels", "Reels & Video", "r"]];
@@ -1324,8 +1375,8 @@
       const deckEl = host.querySelector(".deck"), cnt = host.querySelector(".cnt");
       let idx = 0, els = [], timer = null, hov = false, sx = null;
       list.forEach((p, i) => {
-        const el = document.createElement("div"); el.className = "dk";
-        el.innerHTML = p.m[0] ? `<img src="${p.m[0]}" alt="${p.t}" draggable="false">` : `<video src="${p.v}#t=0.5" muted playsinline preload="metadata" aria-label="${p.t}"></video>`;
+        const el = document.createElement("div"); el.className = "dk"; if (!p.v && p.m.length > 1) el.dataset.n = p.m.length + " slides";
+        el.innerHTML = p.m[0] ? `<img src="${p.m[0]}" alt="${p.t}" draggable="false" loading="lazy" decoding="async">` : `<video src="${p.v}#t=0.5" muted playsinline preload="metadata" aria-label="${p.t}"></video>`;
         el.onclick = () => { if (dragged) { dragged = false; return } el.dataset.d === "0" ? openM(P.indexOf(p)) : go(i) };
         el.onmouseenter = () => { if (fine && el.dataset.d === "0") { hov = true; fx.classList.add("on"); ring.style.opacity = 0 } };
         el.onmouseleave = () => { hov = false; fx.classList.remove("on"); ring.style.opacity = 1 };
@@ -1338,7 +1389,7 @@
           el.dataset.d = d;
           el.style.transform = `translate(-50%,-50%) translateX(${d * 56}%) rotate(${d * 4}deg) scale(${1 - a * .09})`;
           el.style.zIndex = 10 - a;
-          el.style.filter = `brightness(${Math.max(.15, 1 - a * .3)})`;   /* dim by exposure, not opacity */
+          el.style.setProperty("--dim", Math.min(.85, a * .3));
           el.style.opacity = a > 3 ? 0 : 1; el.style.pointerEvents = a > 3 ? "none" : "auto";
         });
         cnt.textContent = String(idx + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
@@ -1347,6 +1398,7 @@
       function auto() { clearInterval(timer); timer = setInterval(() => { if (!hov && !M.classList.contains("open") && inView(deckEl)) go(idx + 1) }, period) }
       deckEl.addEventListener("pointerdown", e => { sx = e.clientX; dragged = false; clearInterval(timer) });
       addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { dragged = true; go(idx + (dx < 0 ? 1 : -1)); setTimeout(() => dragged = false, 60) } else auto() });
+      addEventListener("pointercancel", () => { if (sx !== null) { sx = null; auto() } });
       host.querySelector(".nx").onclick = () => go(idx + 1); host.querySelector(".pv").onclick = () => go(idx - 1);
       lay(); auto();
       decks.push({ host, next: () => go(idx + 1), prev: () => go(idx - 1) });
@@ -1377,19 +1429,43 @@
     /* ---------- MODAL ---------- */
     let cp = 0, cs = 0;
     const M = $("#modal");
-    function show() {
-      const p = P[cp];
+    const lastSlide = () => P[cp].v ? 0 : P[cp].m.length - 1;
+    function show(dir = 0) {
+      const p = P[cp], multi = !p.v && p.m.length > 1;
       $("#mTitle").textContent = p.t;
-      $("#mMeta").textContent = [t(p.c), p.k === "s" ? "4:5" : p.k === "t" ? t("v169") : t("v916"), p.v ? t("igReel") : "", (!p.v && p.m.length > 1) ? `${cs + 1}/${p.m.length} ${t("slides")}` : ""].filter(Boolean).join(" · ");
-      $("#mMedia").innerHTML = p.v ? `<video src="${p.v}" ${p.m[0] ? `poster="${p.m[0]}"` : ""} controls autoplay playsinline loop></video>` : `<img src="${p.m[cs]}" alt="${p.t}">`;
-      $("#mThumbs").innerHTML = !p.v && p.m.length > 1 ? p.m.map((_, i) => `<button class="${i === cs ? "on" : ""}" data-s="${i}" aria-label="Slide ${i + 1}"></button>`).join("") : "";
-      $$("#mThumbs button").forEach(b => b.onclick = () => { cs = +b.dataset.s; show() });
+      $("#mMeta").textContent = [t(p.c), p.k === "s" ? "4:5" : p.k === "t" ? t("v169") : t("v916"), p.v ? t("igReel") : "", multi ? `${cs + 1}/${p.m.length} ${t("slides")}` : ""].filter(Boolean).join(" · ");
+      $("#mMedia").innerHTML = p.v ? `<video src="${p.v}" ${p.m[0] ? `poster="${p.m[0]}"` : ""} controls autoplay playsinline loop></video>` : `<img src="${p.m[cs]}" alt="${p.t}" draggable="false">`;
+      const el = $("#mMedia").firstElementChild;
+      if (el) gsap.fromTo(el, { opacity: 0, x: dir * 40 }, { opacity: 1, x: 0, duration: .5, ease: "power3.out" });
+      $("#mThumbs").innerHTML = multi ? p.m.map((_, i) => `<button class="${i === cs ? "on" : ""}" data-s="${i}" aria-label="Slide ${i + 1}"></button>`).join("") : "";
+      $$("#mThumbs button").forEach(b => b.onclick = () => { const d = Math.sign(+b.dataset.s - cs); cs = +b.dataset.s; show(d) });
       const a = $("#mLink"); a.href = p.l; a.textContent = p.v ? t("onIG") : t("onBe");
     }
-    function openM(i) { cp = i; cs = 0; M.classList.add("open"); lenis.stop(); show() }
-    function closeM() { M.classList.remove("open"); $("#mMedia").innerHTML = ""; lenis.start() }
-    const step = d => { cp = (cp + d + P.length) % P.length; cs = 0; show() };
-    $("#mClose").onclick = closeM; $("#mPrev").onclick = () => step(-1); $("#mNext").onclick = () => step(1);
+    function openM(i) { cp = i; cs = 0; M.classList.add("open"); lenis.stop(); show(); gsap.fromTo(M, { opacity: 0 }, { opacity: 1, duration: .4, ease: "power2.out" }) }
+    function closeM() {
+      if (!M.classList.contains("open")) return;
+      gsap.to(M, { opacity: 0, duration: .3, ease: "power2.in", onComplete: () => { M.classList.remove("open"); $("#mMedia").innerHTML = ""; lenis.start() } });
+    }
+    /* arrows move through slides first, then on to the next / previous project */
+    function step(d) {
+      const p = P[cp];
+      if (!p.v && cs + d >= 0 && cs + d <= lastSlide()) { cs += d; return show(d) }
+      cp = (cp + d + P.length) % P.length; cs = d < 0 ? lastSlide() : 0; show(d);
+    }
+    const proj = d => { cp = (cp + d + P.length) % P.length; cs = 0; show(d) };
+    $("#mClose").onclick = closeM; $("#mPrev").onclick = () => proj(-1); $("#mNext").onclick = () => proj(1);
+    $("#sPrev").onclick = () => step(-1); $("#sNext").onclick = () => step(1);
+    /* click the image = next / previous half, click the empty area = close, swipe on touch */
+    let swx = null, swiped = false;
+    const mm = $("#mMedia");
+    mm.addEventListener("pointerdown", e => { swx = e.clientX; swiped = false });
+    mm.addEventListener("pointerup", e => { if (swx === null) return; const dx = e.clientX - swx; swx = null; if (Math.abs(dx) > 50) { swiped = true; step(dx < 0 ? 1 : -1) } });
+    mm.addEventListener("click", e => {
+      if (swiped) { swiped = false; return }
+      if (e.target.closest("video")) return;
+      if (e.target.tagName !== "IMG") return closeM();
+      const b = e.target.getBoundingClientRect(); step(e.clientX > b.left + b.width / 2 ? 1 : -1);
+    });
     addEventListener("keydown", e => {
       if (!M.classList.contains("open")) return;
       if (e.key === "Escape") closeM(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1)
@@ -1410,7 +1486,7 @@
         logo: "© Mohamed Reda — Design", nWork: "Work", nAbout: "About", nServ: "Services", nContact: "Contact", avail: "Available for Projects",
         n1: "Mohamed", n2: "Reda", n3: "— Art", role1: "Graphic Designer", role2: "Visual &amp; Motion Artist",
         w1: "Selected", w2: "Work", fAll: "All (14)", fSoc: "Social Media (8)", fThumb: "Thumbnails (2)", fReel: "Reels &amp; Video (4)",
-        hint: "Drag, swipe or use the arrows · Click the front card to open it", h1: "Creative", hs: "Portfolio", hp: "Mohamed Reda — a graphic designer with 3+ years of experience.", fx: "View Case Study ↗", mClose: "ESC ✕", mPrev: "← Previous", mNext: "Next →",
+        hint: "Drag, swipe or use the arrows · Click the front card to open it", h1: "Creative", hs: "Portfolio", hp: "Mohamed Reda — a graphic designer with 3+ years of experience.", fx: "View Case Study ↗", mClose: "ESC ✕", mPrev: "← Previous project", mNext: "Next project →",
         onBe: "View on Behance ↗", onIG: "View on Instagram ↗", social: "Social Media", thumbs: "Thumbnails", reels: "Reels & Video", v169: "16:9 Preview", v916: "9:16 Vertical", igReel: "Instagram Reel", slides: "Slides",
         aTag: "02 // ABOUT", aSide: "Profile", aStat: "Graphic Designer with 3+ years of experience crafting high-impact visuals, social campaigns, and <em>short-form motion.</em> Currently designing at Aqrablak.",
         c1b: "3+ Years", c1s: "Experience", c2b: "Graphic Designer", c2s: "Aqrablak (2023 – Present)", c3b: "Toolkit", c3s: TOOLS,
@@ -1466,7 +1542,8 @@
       const mq = gsap.to("#mqt", { xPercent: -50, duration: 24, ease: "none", repeat: -1 });
       let dir = 1, boost = 0;
       lenis.on("scroll", ({ velocity: v }) => { if (Math.abs(v) > .1) dir = v > 0 ? 1 : -1; boost = Math.min(Math.abs(v), 30) });
-      gsap.ticker.add(() => { boost *= .92; mq.timeScale(dir * (1 + boost * .4)); gsap.set("#mqt", { skewX: -dir * boost * .35 }) });
+      gsap.ticker.add(() => { if (boost < .01) { if (boost) { boost = 0; mq.timeScale(dir); gsap.set("#mqt", { skewX: 0 }) } return } boost *= .92; mq.timeScale(dir * (1 + boost * .4)); gsap.set("#mqt", { skewX: -dir * boost * .35 }) });
+      ScrollTrigger.create({ trigger: ".mq", start: "top bottom", end: "bottom top", onToggle: t => t.isActive ? mq.resume() : mq.pause() });
       /* headings wipe in */
       $$(".wh h2,#contact h2").forEach(h => gsap.fromTo(h, { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: h, start: "top 88%" } }));
       /* about photo zoom, stat columns, service rows */
@@ -1474,7 +1551,7 @@
       gsap.from(".cols div", { y: 40, opacity: 0, stagger: .14, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".cols", start: "top 85%" } });
       gsap.from(".row", { y: 50, opacity: 0, stagger: .14, duration: 1, ease: "power3.out", scrollTrigger: { trigger: "#services", start: "top 70%" } });
       /* galleries drift sideways while scrolling */
-      $$(".deck").forEach((d, i) => gsap.fromTo(d, { x: i % 2 ? -90 : 90 }, { x: i % 2 ? 90 : -90, ease: "none", scrollTrigger: { trigger: d, start: "top bottom", end: "bottom top", scrub: true } }));
+      if (matchMedia("(hover:hover) and (pointer:fine)").matches) $$(".deck").forEach((d, i) => gsap.fromTo(d, { x: i % 2 ? -90 : 90 }, { x: i % 2 ? 90 : -90, ease: "none", scrollTrigger: { trigger: d, start: "top bottom", end: "bottom top", scrub: true } }));
       document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
     })();
   </script>
@@ -1500,6 +1577,16 @@
       });
       wrap(st);
       gsap.fromTo(words, { opacity: .18 }, { opacity: 1, stagger: .12, ease: "none", scrollTrigger: { trigger: st, start: "top 78%", end: "bottom 55%", scrub: true } });
+    })();
+  </script>
+  <script>
+    (() => {
+      const el = $("#loader"); if (!el) return;
+      const done = () => { try { sessionStorage.setItem("seen", "1") } catch (e) { } el.remove() };
+      if (!LD) return done();
+      lenis.stop();
+      const n = { v: 0 }, ldn = $("#ldn"); gsap.to(n, { v: 100, duration: LD * .9, ease: "power2.inOut", onUpdate: () => ldn.textContent = Math.round(n.v) });
+      gsap.to(el, { yPercent: -100, duration: .9, ease: "power4.inOut", delay: LD, onStart: () => lenis.start(), onComplete: done });
     })();
   </script>
 </body>
