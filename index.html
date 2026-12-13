@@ -1094,6 +1094,22 @@
     #contact h2 .serif{display:block;font-size:1em;line-height:1.25;margin-top:-.1em;margin-inline-start:.9em}
     .links{margin-top:2.5rem}
     .cl{font-size:clamp(1.3rem,2.6vw,2.2rem);padding:1.1rem 0}
+
+    /* ===== v6: About layout, subtle interaction ===== */
+    #about .ab{align-items:start;gap:clamp(2rem,6vw,6rem)}
+    #about .ph{position:sticky;top:6rem}
+    @media(max-width:760px){#about .ph{position:static}}
+    .ph img{transition:filter .6s}
+    .ph:hover img{filter:grayscale(0) contrast(1)}
+    #about .st{font-size:clamp(1.8rem,3.3vw,3rem);line-height:1.18;max-width:26em;text-wrap:balance}
+    .cols{margin-top:clamp(2.5rem,5vw,4rem)}
+    .cols b{margin-bottom:.7rem}
+    .cols small{font-size:.95rem;line-height:1.7;opacity:.7}
+    .sh{position:relative;border-top:0;--d:1}
+    .sh::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:left;transform:scaleX(var(--d))}
+    nav .mid a{position:relative;padding-block:.2rem}
+    nav .mid a::after{content:"";position:absolute;left:0;right:0;bottom:-.1rem;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+    nav .mid a:hover::after,nav .mid a.act::after{transform:scaleX(1)}
   </style>
 </head>
 
@@ -1388,12 +1404,12 @@
     });
 
     /* ---------- LANGUAGE (EN / AR) ---------- */
-    const TOOLS = "Photoshop · Illustrator · Premiere Pro · After Effects";
+    const TOOLS = "Photoshop<br>Illustrator<br>Premiere Pro<br>After Effects";
     const L = {
       en: {
         logo: "© Mohamed Reda — Design", nWork: "Work", nAbout: "About", nServ: "Services", nContact: "Contact", avail: "Available for Projects",
         n1: "Mohamed", n2: "Reda", n3: "— Art", role1: "Graphic Designer", role2: "Visual &amp; Motion Artist",
-        w1: "Selected", w2: "Visual Works", fAll: "All (14)", fSoc: "Social Media (8)", fThumb: "Thumbnails (2)", fReel: "Reels &amp; Video (4)",
+        w1: "Selected", w2: "Work", fAll: "All (14)", fSoc: "Social Media (8)", fThumb: "Thumbnails (2)", fReel: "Reels &amp; Video (4)",
         hint: "Drag, swipe or use the arrows · Click the front card to open it", h1: "Creative", hs: "Portfolio", hp: "Mohamed Reda — a graphic designer with 3+ years of experience.", fx: "View Case Study ↗", mClose: "ESC ✕", mPrev: "← Previous", mNext: "Next →",
         onBe: "View on Behance ↗", onIG: "View on Instagram ↗", social: "Social Media", thumbs: "Thumbnails", reels: "Reels & Video", v169: "16:9 Preview", v916: "9:16 Vertical", igReel: "Instagram Reel", slides: "Slides",
         aTag: "02 // ABOUT", aSide: "Profile", aStat: "Graphic Designer with 3+ years of experience crafting high-impact visuals, social campaigns, and <em>short-form motion.</em> Currently designing at Aqrablak.",
@@ -1460,6 +1476,30 @@
       /* galleries drift sideways while scrolling */
       $$(".deck").forEach((d, i) => gsap.fromTo(d, { x: i % 2 ? -90 : 90 }, { x: i % 2 ? 90 : -90, ease: "none", scrollTrigger: { trigger: d, start: "top bottom", end: "bottom top", scrub: true } }));
       document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+    })();
+  </script>
+  <script>
+    (() => {
+      const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      /* nav underline follows the section in view */
+      ["work", "about", "services", "contact"].forEach(id => {
+        const a = $(`nav .mid a[href="#${id}"]`); if (!a) return;
+        ScrollTrigger.create({ trigger: "#" + id, start: "top 50%", end: "bottom 50%", onToggle: s => a.classList.toggle("act", s.isActive) });
+      });
+      if (rm) return;
+      /* section rules draw in */
+      $$(".sh").forEach(h => gsap.fromTo(h, { "--d": 0 }, { "--d": 1, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 90%" } }));
+      /* About statement: words fill in as you scroll */
+      const st = $("#about .st"), words = [];
+      const wrap = n => [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(x => { if (!x) return; if (/^\s+$/.test(x)) f.append(x); else { const w = document.createElement("span"); w.textContent = x; words.push(w); f.append(w) } });
+          c.replaceWith(f);
+        } else if (c.nodeType === 1) wrap(c);
+      });
+      wrap(st);
+      gsap.fromTo(words, { opacity: .18 }, { opacity: 1, stagger: .12, ease: "none", scrollTrigger: { trigger: st, start: "top 78%", end: "bottom 55%", scrub: true } });
     })();
   </script>
 </body>
